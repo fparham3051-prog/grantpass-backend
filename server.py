@@ -244,7 +244,7 @@ def case_study(conn, org):
         lines.append(f"- Worked a plan of {st['actionsTotal']} actions with the leadership team.")
     lines += ["", "## Results", ""]
     if cmp and cmp.get("overallChange") is not None:
-        lines.append(f"- Overall Health Index score: {cmp['overallBefore']:g} to {cmp['overallAfter']:g} ({cmp['overallChange']:+g}) since {cmp['baselineDate']}.")
+        lines.append(f"- Overall score: {cmp['overallBefore']:g} to {cmp['overallAfter']:g} ({cmp['overallChange']:+g}) since {cmp['baselineDate']}.")
         best = sorted(cmp.get("dimensions") or [], key=lambda d: -d["change"])[:2]
         for d in best:
             if d["change"] > 0:
@@ -419,7 +419,7 @@ def plan_bundle(conn, org):
         nxt = {"kind": "close", "text": "Close the engagement: final summary, permission to share the story, one-year check-in"}
     elif not start:
         nxt = {"kind": "setup", "text": "Set the 90-day target and actions" if record.get("verifiedConstraint")
-               else "Complete the Diagnostic: confirm the binding constraint"}
+               else "Complete the Diagnostic: confirm the gap that will break first"}
     elif blocked:
         nxt = {"kind": "blocked", "text": "Unblock: " + blocked[0]["title"] + (" (" + blocked[0]["owner"] + ")" if blocked[0]["owner"] else "")}
     elif review90 and review90 <= today and not day90_done:

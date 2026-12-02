@@ -196,7 +196,7 @@ footer { color: var(--muted); font-size: 13px; text-align: center; padding: 18px
   <div class="wrap">
     <a class="brand" href="https://franklyinspired.associates" data-org-link="website"><span class="mark">F</span> <span data-org="shortName">Frankly Inspired</span></a>
     <nav class="header-links">
-      <a class="hide-sm" href="https://franklyinspired.associates/health-index">Your Health Index</a>
+      <a class="hide-sm" href="https://franklyinspired.associates/assessment">Free check-up</a>
       <a class="hide-sm" href="https://franklyinspired.associates/consulting">Consulting</a>
       <a class="btn btn-gold" href="https://calendly.com/fparham/30min" data-org-link="booking" target="_blank" rel="noopener">Talk with&nbsp;<span data-org="leader.firstName">Franklin</span></a>
     </nav>
@@ -256,7 +256,7 @@ async function fetchReport(token, client) {
 
 // The Health Index dial: the same seven-segment mark as the website's homepage,
 // with this organization's real scores. Each segment fills to its score; the
-// binding constraint (lowest scored area) is red. Hover, tap, or tab through
+// gap that will break first (lowest scored area) is red. Hover, tap, or tab through
 // the segments to read each one; the center returns to the overall score.
 const DIAL_SHORT = { 'Strategy and Positioning': 'Direction', 'Program and Impact Evidence': 'Proof of results', 'Revenue and Financial Health': 'Revenue', 'Leadership and Organizational Capacity': 'Leadership', 'Operations and Infrastructure': 'Operations', 'Partnerships and Ecosystem': 'Partnerships', 'Governance and Risk': 'Governance' };
 function dialHtml(r) {
@@ -276,15 +276,15 @@ function dialHtml(r) {
       <path class="seg-bg" d="${arc(a0, a1)}"/><path class="seg-fill" d="${arc(a0, a1)}" pathLength="100" style="stroke-dasharray:${score} 100;--d:${(i * 0.08).toFixed(2)}s"/></g>`;
   }).join('');
   return `<figure class="hi-dial" data-dial>
-    <div class="dial-wrap"><svg viewBox="0 0 200 200" role="group" aria-label="Health Index ${overall} of 100. ${esc(weak.name)} is the binding constraint.">${segs}</svg>
-      <div class="dial-center" aria-hidden="true"><span class="dial-num" data-dial-num data-avg="${overall}">${overall}</span><span class="dial-label" data-dial-label>Health Index</span></div></div>
+    <div class="dial-wrap"><svg viewBox="0 0 200 200" role="group" aria-label="Overall score ${overall} of 100. ${esc(weak.name)} is the gap that will break first.">${segs}</svg>
+      <div class="dial-center" aria-hidden="true"><span class="dial-num" data-dial-num data-avg="${overall}">${overall}</span><span class="dial-label" data-dial-label>Overall score</span></div></div>
     <figcaption class="no-print">Tap a segment to see each area</figcaption></figure>`;
 }
 function wireDial() {
   document.querySelectorAll('[data-dial]').forEach((dial) => {
     const num = dial.querySelector('[data-dial-num]'), label = dial.querySelector('[data-dial-label]'), center = dial.querySelector('.dial-center');
     const segs = Array.from(dial.querySelectorAll('.dial-seg'));
-    const reset = () => { num.textContent = num.dataset.avg; label.textContent = 'Health Index'; center.classList.remove('is-weak'); segs.forEach((g) => g.classList.remove('is-active')); };
+    const reset = () => { num.textContent = num.dataset.avg; label.textContent = 'Overall score'; center.classList.remove('is-weak'); segs.forEach((g) => g.classList.remove('is-active')); };
     const show = (g) => { segs.forEach((x) => x.classList.toggle('is-active', x === g)); num.textContent = g.dataset.score; label.textContent = g.dataset.name; center.classList.toggle('is-weak', g.classList.contains('weak')); };
     segs.forEach((g) => { g.addEventListener('mouseenter', () => show(g)); g.addEventListener('focus', () => show(g)); g.addEventListener('click', () => show(g)); g.addEventListener('blur', reset); });
     dial.addEventListener('mouseleave', reset);
@@ -313,7 +313,7 @@ function constraintHtml(r) {
   const scored = dims.filter((d) => !/neutral default/i.test(d.note || ''));
   const low = (scored.length ? scored : dims).sort((a, b) => a.score - b.score)[0];
   return `<section class="card constraint">
-    <p class="eyebrow" style="color:var(--gold-access)">Your binding constraint</p>
+    <p class="eyebrow" style="color:var(--gold-access)">The gap that will break first</p>
     <div class="big"><strong>${esc(low.name)}</strong> <span class="target">${r0(low.score)} now &rarr; ${r0(low.liftTarget)} in 90 days</span></div>
     <p style="margin:0">This is the dimension most likely to limit everything else right now. The 90-day target is a realistic next step: closing a quarter of the remaining gap with evidence you can show a funder or board.</p>
     ${low.note && !/neutral default|manually entered/i.test(low.note) ? `<p class="muted" style="margin:10px 0 0">${esc(low.note)}</p>` : ''}
@@ -452,7 +452,7 @@ function boardHtml(d) {
       <p>${esc(R.status || '')}${band.decision ? '. Recommended posture: <strong>' + esc(band.decision) + '</strong>.' : '.'}</p>
     </section>
 
-    <section class="board-sec"><h2>2. The binding constraint</h2>
+    <section class="board-sec"><h2>2. The gap that will break first</h2>
       ${low ? `<p><strong>${esc(low.name)}</strong>: ${r0(low.score)} now, target ${r0(low.liftTarget)} in 90 days.</p>` : ''}
       ${rec.presentingProblem ? `<p><strong>What leadership first named:</strong> ${esc(rec.presentingProblem)}</p>` : ''}
       ${rec.verifiedConstraint ? `<p><strong>What the evidence showed:</strong> ${esc(rec.verifiedConstraint)}</p>` : ''}
@@ -743,7 +743,7 @@ function selfVsHtml(p, r) {
   }).join('');
   if (!rows) return '';
   return `<section class="card"><h2>Your view and the evidence</h2>
-    <p class="lead">The bar is the verified score; the gold mark is what ${hasLead ? `your leadership team said (${perc.respondents} ${perc.respondents === 1 ? 'response' : 'responses'})` : 'your self-assessment said'}. The biggest gaps usually point to the real constraint.</p>${rows}</section>`;
+    <p class="lead">The bar is the verified score; the gold mark is what ${hasLead ? `your leadership team said (${perc.respondents} ${perc.respondents === 1 ? 'response' : 'responses'})` : 'your self-assessment said'}. The biggest differences usually point to the real gap.</p>${rows}</section>`;
 }
 
 function closeoutHtml(p) {
@@ -768,8 +768,8 @@ function nextHtml() {
   return `<section class="card no-print">
     <h2>What happens next</h2>
     <div class="next-grid">
-      <div><h3>Talk it through</h3><p>A 30-minute call to agree on the first move against your binding constraint.</p><a class="btn btn-gold" href="${CALENDLY}" target="_blank" rel="noopener">Schedule a call</a></div>
-      <div><h3>Update your self-check</h3><p>Retake the free tools to keep your Health Index current between diagnostics.</p><a class="btn btn-ghost" href="${SITE}/health-index">Open your Health Index</a></div>
+      <div><h3>Talk it through</h3><p>A 30-minute call to agree on the first move on the gap that will break first.</p><a class="btn btn-gold" href="${CALENDLY}" target="_blank" rel="noopener">Schedule a call</a></div>
+      <div><h3>Check your progress</h3><p>Take the free check-up again between Diagnostics to see what has moved.</p><a class="btn btn-ghost" href="${SITE}/assessment">Take the check-up again</a></div>
       <div><h3>Keep a copy</h3><p>Save or print this page to share with your board.</p><div class="actions"><button class="btn btn-ghost" type="button" onclick="window.print()">Print or save PDF</button></div></div>
     </div>
   </section>`;
