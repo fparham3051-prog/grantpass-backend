@@ -419,6 +419,9 @@ def init_db():
         # The six-month review records which standard-practice items held.
         "ALTER TABLE plan_reviews ADD COLUMN IF NOT EXISTS held TEXT DEFAULT '';"
     )
+    # The AI first pass from FIOS (scores, the gap, memo, draft plan), kept as
+    # an unverified draft until the consultant uses it in the console.
+    conn.executescript("CREATE TABLE IF NOT EXISTS first_pass (org_id INTEGER PRIMARY KEY, payload_json TEXT NOT NULL, received_at TEXT NOT NULL, used_at TEXT DEFAULT '');")
     conn.executescript("ALTER TABLE readiness_scores ADD COLUMN IF NOT EXISTS stage TEXT DEFAULT 'FUND';")
     conn.executescript("ALTER TABLE manual_dimensions ADD COLUMN IF NOT EXISTS evidence_json TEXT DEFAULT '{}';")
     # Form 990 Part VI governance fields, added 2026-08-29 alongside
