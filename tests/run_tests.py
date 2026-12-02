@@ -217,6 +217,22 @@ def backup():
     assert call("GET", "/integration/backup")[0] == 401
 t("backup: full export with the integration key only", backup)
 
+def first_pass():
+    oid = S["org"]
+    body = {"at": "2026-12-02", "docs": ["990.pdf"], "areas": [{"key": "revenue", "score": 48, "confidence": "medium", "evidence": ["990 p.1: one funder is 62% of revenue"], "missing": "budget"}, {"key": "governance", "score": 35, "confidence": "high", "evidence": ["No conflict of interest policy"]}, {"key": "nonsense", "score": 10}],
+            "constraint": {"area": "governance", "name": "Governance and Risk", "why": "No policies", "confidence": "high"},
+            "memo": "Draft memo", "plan": [{"action": "Adopt a conflict of interest policy", "owner": "Board chair", "week": 3, "evidence": "Signed policy"}]}
+    assert call("POST", f"/integration/orgs/{oid}/first-pass", body)[0] == 401
+    st, d = call("POST", f"/integration/orgs/{oid}/first-pass", body, headers={"X-Integration-Key": "ik-test"})
+    assert st == 200 and d["areas"] == 2 and d["actions"] == 1, (st, d)
+    st, d = call("GET", f"/orgs/{oid}/first-pass", token=S["token"])
+    assert "firstPass" in d, (st, d)
+    fp = d["firstPass"]
+    assert st == 200 and [a["key"] for a in fp["areas"]] == ["financial", "governance"] and fp["gap"]["name"] == "Governance and Risk" and not d["usedAt"], d
+    st, d = call("POST", f"/orgs/{oid}/first-pass", {}, token=S["token"])
+    assert st == 200 and call("GET", f"/orgs/{oid}/first-pass", token=S["token"])[1]["usedAt"]
+t("first pass: FIOS hands over a draft; the console reads it and marks it used", first_pass)
+
 srv.terminate()
 print(f"\n{passed} passed, {failed} failed")
 sys.exit(1 if failed else 0)

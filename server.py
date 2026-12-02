@@ -756,6 +756,9 @@ class Handler(BaseHTTPRequestHandler):
             m = re.match(r"^/integration/orgs/(\d+)/reminded$", path)
             if m and method == "POST":
                 return self._integration_reminded(int(m.group(1)))
+            m = re.match(r"^/integration/orgs/(\d+)/first-pass$", path)
+            if m and method == "POST":
+                return self._integration_first_pass(int(m.group(1)))
             m = re.match(r"^/integration/orgs/(\d+)/financials$", path)
             if m and method == "POST":
                 return self._integration_financials(int(m.group(1)))
@@ -787,6 +790,11 @@ class Handler(BaseHTTPRequestHandler):
             if m and method == "GET":
                 return self._get_financial_snapshot(int(m.group(1)))
 
+            m = re.match(r"^/orgs/(\d+)/first-pass$", path)
+            if m and method == "GET":
+                return self._get_first_pass(int(m.group(1)))
+            if m and method == "POST":
+                return self._used_first_pass(int(m.group(1)))
             m = re.match(r"^/orgs/(\d+)/dimensions$", path)
             if m and method == "POST":
                 return self._set_dimensions(int(m.group(1)))
@@ -1603,6 +1611,80 @@ class Handler(BaseHTTPRequestHandler):
         conn.commit()
         conn.close()
         sync_to_fios(org_id)
+        return json_response(self, 200, {"ok": True})
+
+    FIRST_PASS_KEYS = {"strategy", "program", "financial", "leadership", "operations", "partnerships", "governance"}
+
+    def _clean_first_pass(self, data):
+        def txt(v, n):
+            return str(v or "")[:n]
+        areas = []
+        for a in (data.get("areas") or [])[:7]:
+            key = "financial" if a.get("key") == "revenue" else a.get("key")
+            if key not in self.FIRST_PASS_KEYS:
+                continue
+            try:
+                score = max(0, min(100, float(a.get("score"))))
+            except (TypeError, ValueError):
+                continue
+            areas.append({"key": key, "score": score, "confidence": txt(a.get("confidence"), 20),
+                          "evidence": [txt(e, 400) for e in (a.get("evidence") or [])[:6]],
+                          "missing": txt(a.get("missing"), 400)})
+        c = data.get("constraint") or {}
+        gap = {"area": "financial" if c.get("area") == "revenue" else txt(c.get("area"), 40), "name": txt(c.get("name"), 120),
+               "why": txt(c.get("why"), 1500), "confidence": txt(c.get("confidence"), 20)}
+        plan = [{"action": txt(p.get("action"), 300), "owner": txt(p.get("owner"), 120),
+                 "week": int(p.get("week") or 0) if str(p.get("week") or "0").isdigit() else 0,
+                 "evidence": txt(p.get("evidence"), 300)} for p in (data.get("plan") or [])[:8] if p.get("action")]
+        return {"areas": areas, "gap": gap, "memo": txt(data.get("memo"), 8000), "plan": plan,
+                "questions": [txt(q, 300) for q in (data.get("questions") or [])[:8]],
+                "sources": [txt(d, 120) for d in (data.get("docs") or [])[:20]], "madeAt": txt(data.get("at"), 40)}
+
+    def _integration_first_pass(self, org_id):
+        """FIOS sends its AI first pass here. Stored as an unverified draft;
+        nothing is scored or shown to the client until the consultant uses it."""
+        user_id = get_integration_user(self)
+        if not user_id:
+            return json_response(self, 401, {"error": "integration key required"})
+        payload = self._clean_first_pass(self._read_json())
+        if not payload["areas"] and not payload["plan"]:
+            return json_response(self, 400, {"error": "the first pass has no scores or plan"})
+        conn = db.get_conn()
+        if not conn.execute("SELECT id FROM organizations WHERE id=? AND user_id=?", (org_id, user_id)).fetchone():
+            conn.close()
+            return json_response(self, 404, {"error": "org not found"})
+        conn.execute("INSERT INTO first_pass (org_id, payload_json, received_at, used_at) VALUES (?,?,?,'') "
+                     "ON CONFLICT(org_id) DO UPDATE SET payload_json=excluded.payload_json, received_at=excluded.received_at, used_at=''",
+                     (org_id, json.dumps(payload), db.now()))
+        conn.commit()
+        conn.close()
+        return json_response(self, 200, {"ok": True, "areas": len(payload["areas"]), "actions": len(payload["plan"])})
+
+    def _get_first_pass(self, org_id):
+        user_id = get_auth_user(self)
+        if not user_id:
+            return json_response(self, 401, {"error": "auth required"})
+        conn = db.get_conn()
+        if not conn.execute("SELECT id FROM organizations WHERE id=? AND user_id=?", (org_id, user_id)).fetchone():
+            conn.close()
+            return json_response(self, 404, {"error": "org not found"})
+        row = conn.execute("SELECT payload_json, received_at, used_at FROM first_pass WHERE org_id=?", (org_id,)).fetchone()
+        conn.close()
+        if not row:
+            return json_response(self, 200, {"firstPass": None})
+        return json_response(self, 200, {"firstPass": json.loads(row["payload_json"]), "receivedAt": row["received_at"], "usedAt": row["used_at"] or ""})
+
+    def _used_first_pass(self, org_id):
+        user_id = get_auth_user(self)
+        if not user_id:
+            return json_response(self, 401, {"error": "auth required"})
+        conn = db.get_conn()
+        if not conn.execute("SELECT id FROM organizations WHERE id=? AND user_id=?", (org_id, user_id)).fetchone():
+            conn.close()
+            return json_response(self, 404, {"error": "org not found"})
+        conn.execute("UPDATE first_pass SET used_at=? WHERE org_id=?", (db.now(), org_id))
+        conn.commit()
+        conn.close()
         return json_response(self, 200, {"ok": True})
 
     def _hidden_problem_rate(self):

@@ -157,6 +157,7 @@
   .dtab-pane > h3:first-child { margin-top:4px; }
   .home-next { background:var(--accent-soft); border-left:4px solid var(--gold); border-radius:10px; padding:14px 16px; margin:0 0 18px; }
   .home-next .muted { color:var(--ink-soft); }
+.first-pass{border:1px solid var(--gold,#B28E42);background:#FBF6EC;border-radius:10px;padding:12px 14px;margin:8px 0 14px}.first-pass .fp-head{margin-bottom:6px}.first-pass .fp-actions{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 </style>
 </head>
 <body>
@@ -339,6 +340,7 @@
 
         
 <h3>Diagnostic Record</h3>
+<div id="firstPassBox" class="first-pass" hidden></div>
 <p class="hint">Write the presenting problem at intake, in the client's words, before scoring. Add the verified constraint, next in line, and closeout as the Diagnostic finishes. The client portal shows all of it; the hidden-problem rate above counts every record where "differed" is set.</p>
 <p class="hint" id="fiosLink"></p>
 <div id="selfVsVerified"></div>
@@ -1313,6 +1315,7 @@ async function selectOrg(id) {
   loadMilestones(id);
   loadClose(id);
   loadPlan(id);
+  loadFirstPass(id);
   loadScoreHistory(id);
   loadDimensions(id);
 
@@ -1725,6 +1728,69 @@ function renderPlan(d) {
     (r.held && Object.keys(r.held).length ? `<div><span class="muted">Held at six months:</span> ${Object.keys(r.held).map(k => (r.held[k] ? '✓ ' : '✗ ') + HELD_LABELS[k]).join(' · ')}</div>` : '') +
     (r.diagnosisHolds === true ? '<div><span class="muted">Diagnosis holds:</span> yes</div>' : r.diagnosisHolds === false ? '<div><span class="muted">Diagnosis holds:</span> <strong>no, revisit</strong></div>' : '') + '</div>').join('')
     : '<p class="muted">No reviews logged yet.</p>';
+}
+/* AI first pass from FIOS: an unverified draft. "Fill the score form" puts
+   each score and its evidence into the form on the Scores tab for review;
+   "Add the draft actions" adds them to the 90-Day Plan. Nothing is saved as
+   a verified score until the consultant saves the form. */
+const FP_FORM = { strategy: ['dimStrategy', 'evStrategy'], program: ['dimProgram', 'evProgram'], leadership: ['dimLeadership', 'evLeadership'],
+  operations: ['dimOperations', 'evOperations'], partnerships: ['dimPartnerships', 'evPartnerships'], governance: ['dimGovernance', 'evGovernance'] };
+const FP_NAMES = { strategy: 'Strategy and Positioning', program: 'Program and Impact Evidence', financial: 'Revenue and Financial Health', leadership: 'Leadership and Organizational Capacity',
+  operations: 'Operations and Infrastructure', partnerships: 'Partnerships and Ecosystem', governance: 'Governance and Risk' };
+let firstPass = null;
+async function loadFirstPass(id) {
+  const box = document.getElementById('firstPassBox');
+  if (!box) return;
+  box.hidden = true; box.innerHTML = ''; firstPass = null;
+  let d; try { d = await api('GET', `/orgs/${id}/first-pass`); } catch (e) { return; }
+  if (!d || !d.firstPass) return;
+  firstPass = d.firstPass;
+  const fp = d.firstPass, g = fp.gap || {};
+  box.innerHTML = `<div class="fp-head"><strong>AI first pass, not yet verified</strong> <span class="muted">received ${fmtD(d.receivedAt)}${fp.sources && fp.sources.length ? ' from ' + escP(fp.sources.join(', ')) : ''}${d.usedAt ? ' · used ' + fmtD(d.usedAt) : ''}</span></div>` +
+    (g.name ? `<p><strong>Proposed gap that will break first:</strong> ${escP(g.name)}${g.confidence ? ` (${escP(g.confidence)} confidence)` : ''}. ${escP(g.why || '')}</p>` : '') +
+    `<table class="mini-table"><thead><tr><th>Area</th><th>Score</th><th>Confidence</th><th>Evidence</th></tr></thead><tbody>` +
+    (fp.areas || []).map(a => `<tr><td>${escP(FP_NAMES[a.key] || a.key)}</td><td>${Math.round(a.score)}</td><td>${escP(a.confidence || '')}</td><td class="muted">${escP((a.evidence || []).join(' · '))}${a.missing ? `<br><em>Missing: ${escP(a.missing)}</em>` : ''}</td></tr>`).join('') +
+    `</tbody></table>` +
+    `<div class="fp-actions"><button class="btn btn-primary btn-sm" id="fpFill">Fill the score form for review</button>` +
+    ((fp.plan || []).length ? ` <button class="btn btn-ghost btn-sm" id="fpPlan">Add the ${fp.plan.length} draft actions to the plan</button>` : '') +
+    (fp.memo ? ` <button class="btn btn-ghost btn-sm" id="fpMemo">Copy the draft memo</button>` : '') +
+    `<span class="status-msg" id="fpStatus"></span></div>` +
+    (fp.questions && fp.questions.length ? `<details style="margin-top:8px;"><summary>Questions to verify</summary><ul>${fp.questions.map(q => `<li>${escP(q)}</li>`).join('')}</ul></details>` : '');
+  box.hidden = false;
+  const st = () => document.getElementById('fpStatus');
+  document.getElementById('fpFill').addEventListener('click', async () => {
+    let n = 0;
+    (fp.areas || []).forEach(a => {
+      const ids = FP_FORM[a.key]; if (!ids) return;
+      const sel = document.getElementById(ids[0]), ev = document.getElementById(ids[1]);
+      if (sel) {
+        let best = null; Array.from(sel.options).forEach(o => { const v = Number(o.value); if (best === null || Math.abs(v - a.score) < Math.abs(Number(best.value) - a.score)) best = o; });
+        if (best) { sel.value = best.value; n++; }
+      }
+      if (ev && (a.evidence || []).length) ev.value = `AI first pass (verify): ${(a.evidence || []).join('; ')}`;
+    });
+    st().textContent = `${n} scores filled in. Review each on the Scores tab, then save.`;
+    try { await api('POST', `/orgs/${selectedOrgId}/first-pass`, {}); } catch (e) {}
+    const tab = document.querySelector('[data-dtab="health"]'); if (tab) tab.click();
+    const form = document.getElementById('dimStrategy'); if (form) form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  const planBtn = document.getElementById('fpPlan');
+  if (planBtn) planBtn.addEventListener('click', async () => {
+    planBtn.disabled = true;
+    const start = (planData && planData.plan && planData.plan.startDate) || new Date().toISOString().slice(0, 10);
+    let made = 0;
+    for (const [i, p] of (fp.plan || []).entries()) {
+      const due = p.week ? new Date(new Date(start + 'T12:00:00').getTime() + p.week * 7 * 864e5).toISOString().slice(0, 10) : '';
+      try { await api('POST', `/orgs/${selectedOrgId}/plan/actions`, { title: p.action, owner: p.owner, dueDate: due, doneEvidence: p.evidence, note: 'Draft from the AI first pass. Confirm with the client.', position: 100 + i }); made++; } catch (e) {}
+    }
+    try { await api('POST', `/orgs/${selectedOrgId}/first-pass`, {}); } catch (e) {}
+    st().textContent = `${made} draft actions added to the 90-Day Plan.`;
+    loadPlan(selectedOrgId);
+  });
+  const memoBtn = document.getElementById('fpMemo');
+  if (memoBtn) memoBtn.addEventListener('click', () => {
+    if (navigator.clipboard) navigator.clipboard.writeText(fp.memo).then(() => { st().textContent = 'Draft memo copied.'; });
+  });
 }
 async function loadPlan(id) {
   try { renderPlan(await api('GET', `/orgs/${id}/plan`)); }
