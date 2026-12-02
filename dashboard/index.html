@@ -227,11 +227,11 @@
         <div class="row3">
           <div><label>Name</label><input id="newOrgName" placeholder="Riverside Community Kitchen"></div>
           <div><label>EIN (optional)</label><input id="newOrgEin" placeholder="12-3456789"></div>
-          <div><label>Lifecycle Stage</label>
+          <div><label>Path</label>
             <select id="newOrgStage">
-              <option value="BUILD">BUILD — pre-launch / early formation</option>
-              <option value="FUND" selected>FUND — pursuing institutional funding</option>
-              <option value="SUSTAIN">SUSTAIN — established, focused on longevity</option>
+              <option value="BUILD">Build: get the foundation right</option>
+              <option value="FUND" selected>Fund: get ready for bigger money</option>
+              <option value="SUSTAIN">Sustain: make it last beyond one person</option>
             </select>
           </div>
         </div>
@@ -253,11 +253,11 @@
         <button class="btn-link" id="backToOrgsBtn" style="margin-bottom:12px;">&larr; Back to Organizations</button>
         <h2 id="orgDetailName">—</h2>
         <div style="display:flex;align-items:center;gap:8px;margin:-6px 0 16px;">
-          <label style="margin:0;font-weight:600;">Lifecycle Stage</label>
+          <label style="margin:0;font-weight:600;">Path</label>
           <select id="orgDetailStage">
-            <option value="BUILD">BUILD</option>
-            <option value="FUND">FUND</option>
-            <option value="SUSTAIN">SUSTAIN</option>
+            <option value="BUILD">Build: get the foundation right</option>
+            <option value="FUND">Fund: get ready for bigger money</option>
+            <option value="SUSTAIN">Sustain: make it last beyond one person</option>
           </select>
           <label style="margin:0 0 0 12px;font-weight:600;" for="orgDetailSeal">Candid Seal</label>
           <select id="orgDetailSeal">
@@ -1978,7 +1978,7 @@ document.getElementById('createFunderBtn').addEventListener('click', async () =>
   const panel = document.getElementById('orgDetailPanel');
   const stageRow = document.getElementById('orgDetailStage')?.closest('div');
   if (!panel || !stageRow) return;
-  const TABS = [['home', 'Home'], ['health', 'Health'], ['priority', 'Priority'], ['plan', '90-Day Plan'], ['evidence', 'Evidence']];
+  const TABS = [['home', 'Home'], ['health', 'Scores'], ['priority', 'The gap'], ['plan', '90-Day Plan'], ['evidence', 'Evidence']];
   const BY_HEADING = {
     'Client Portal': 'home', 'Share With a Funder': 'home',
     'Growth Pathway': 'health', 'Legacy Readiness': 'health', 'Milestones': 'plan', 'Full Report': 'health', 'Score History': 'health', 'Financial Data': 'health', 'Dimension Scores': 'health',
