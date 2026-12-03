@@ -425,7 +425,7 @@ def plan_bundle(conn, org):
     elif review90 and review90 <= today and not day90_done:
         nxt = {"kind": "day90", "text": "Hold the 90-day review"}
     elif reassess and reassess <= today and not month6_done and day90_done:
-        nxt = {"kind": "month6", "text": "Hold the six-month reassessment: rescore, and check the changes held"}
+        nxt = {"kind": "month6", "text": "Hold the first quarterly re-score: rescore, and check the changes held"}
     elif weekly_due:
         nxt = {"kind": "weekly", "text": "Log this week's 15-minute check-in"}
     else:
@@ -436,7 +436,7 @@ def plan_bundle(conn, org):
         elif actions and std_done < len(STANDARDIZE_KEYS):
             nxt = {"kind": "standardize", "text": "Confirm the change is now standard practice (closeout checklist)"}
         elif reassess:
-            nxt = {"kind": "reassess", "text": "Six-month reassessment on " + _nice(reassess)}
+            nxt = {"kind": "reassess", "text": "First quarterly re-score on " + _nice(reassess)}
         else:
             nxt = {"kind": "setup", "text": "Add the plan's actions"}
     status = {

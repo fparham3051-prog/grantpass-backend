@@ -431,7 +431,7 @@ function boardHtml(d) {
   const ev = ((d.evidence || {}).log || []);
   const coming = [];
   if (st.review90On && !st.review90Done) coming.push(['90-day review', st.review90On]);
-  if (st.reassessOn && !st.reassessDone) coming.push(['Six-month reassessment', st.reassessOn]);
+  if (st.reassessOn && !st.reassessDone) coming.push(['First quarterly re-score', st.reassessOn]);
   if (p.nextSessionAt) coming.push(['Next session with Frankly Inspired', String(p.nextSessionAt).slice(0, 10)]);
   const STL = { done: 'Done', in_progress: 'In progress', blocked: 'Blocked', not_started: 'Not started' };
   return `<div class="board-doc"><div class="wrap">
@@ -584,7 +584,7 @@ function outcomesHtml(list) {
 }
 
 const ACT_LABELS = { not_started: 'Not started', in_progress: 'In progress', blocked: 'Blocked', done: 'Done' };
-const REV_LABELS = { weekly: 'Weekly check-in', monthly: 'Monthly check', day90: '90-day review', month6: 'Six-month reassessment' };
+const REV_LABELS = { weekly: 'Weekly check-in', monthly: 'Monthly check', day90: '90-day review', month6: 'First quarterly re-score' };
 function nextActionHtml(p) {
   const st = ((p && p.improvement) || {}).status;
   if (!st || !st.nextAction) return '';
@@ -593,7 +593,7 @@ function nextActionHtml(p) {
     <h3>Your next action</h3>
     <p class="na-text">${esc(st.nextAction.text)}</p>
     ${st.startDate ? '<p class="no-print" style="margin:0 0 6px"><a href="#plan">Open your 90-day plan &rarr;</a></p>' : ''}
-    ${st.actionsTotal ? `<div class="progress" aria-hidden="true"><span style="width:${pct}%"></span></div><p class="muted" style="margin:0">${st.actionsDone} of ${st.actionsTotal} plan actions done${st.actionsBlocked ? ` &middot; ${st.actionsBlocked} blocked` : ''}${st.review90On ? ` &middot; 90-day review ${esc(fmtDate(st.review90On))}` : ''}${st.reassessOn ? ` &middot; reassessment ${esc(fmtDate(st.reassessOn))}` : ''}</p>` : ''}
+    ${st.actionsTotal ? `<div class="progress" aria-hidden="true"><span style="width:${pct}%"></span></div><p class="muted" style="margin:0">${st.actionsDone} of ${st.actionsTotal} plan actions done${st.actionsBlocked ? ` &middot; ${st.actionsBlocked} blocked` : ''}${st.review90On ? ` &middot; 90-day review ${esc(fmtDate(st.review90On))}` : ''}${st.reassessOn ? ` &middot; quarterly re-score ${esc(fmtDate(st.reassessOn))}` : ''}</p>` : ''}
   </section>`;
 }
 function contextHtml(p) {
@@ -623,7 +623,7 @@ function planIcs() {
   };
   (imp.actions || []).forEach(a => { if (a.dueDate && a.status !== 'done') day(a.dueDate, 'Due: ' + a.title, [a.owner ? 'Owner: ' + a.owner : '', a.doneEvidence ? 'Done when: ' + a.doneEvidence : '', location.href].filter(Boolean).join('\n'), 'ios-action-' + a.id); });
   if (st.review90On && !st.review90Done) day(st.review90On, '90-day review: ' + ORG_NAME, 'Did the actions happen, are the early signs moving, does the diagnosis still hold?\n' + location.href, 'ios-review90-' + st.review90On);
-  if (st.reassessOn && !st.reassessDone) day(st.reassessOn, 'Six-month reassessment: ' + ORG_NAME, location.href, 'ios-reassess-' + st.reassessOn);
+  if (st.reassessOn && !st.reassessDone) day(st.reassessOn, 'Quarterly re-score: ' + ORG_NAME, location.href, 'ios-reassess-' + st.reassessOn);
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Frankly Inspired//InstitutionalOS//EN', 'CALSCALE:GREGORIAN', ...ev, 'END:VCALENDAR'].join('\r\n') + '\r\n';
 }
 function planCsv() {
