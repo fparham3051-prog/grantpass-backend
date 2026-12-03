@@ -317,7 +317,7 @@
         <span class="status-msg" id="milestoneStatus" style="margin:0 0 14px;display:block;"></span>
 
         <h3>Close the engagement</h3>
-        <p class="hint">The last assessment, after the six-month reassessment. Rescore first, then close: this saves where they started and where they are now, records whether you may share their story, and sets a check-in one year out that shows up in your morning brief.</p>
+        <p class="hint">The last assessment, after the first quarterly re-score. Rescore first, then close: this saves where they started and where they are now, records whether you may share their story, and sets a check-in one year out that shows up in your morning brief.</p>
         <div id="closeSummary"><p class="muted">Loading...</p></div>
         <div id="closeForm" class="row" style="grid-template-columns:1fr 2fr auto;gap:10px;align-items:end;margin:8px 0 6px;">
           <div><label for="closeStory">May we share their story?</label><select id="closeStory"><option value="">Choose...</option><option value="yes">Yes</option><option value="later">Ask again later</option><option value="no">No</option></select></div>
@@ -456,7 +456,7 @@
   <details id="addReviewBox" style="margin:8px 0;"><summary style="cursor:pointer;font-weight:600;color:var(--navy);">Log a review</summary>
     <div class="row" style="grid-template-columns:1fr 1fr; gap:10px;">
       <div><label for="revKind">Kind</label>
-        <select id="revKind"><option value="weekly">Weekly check-in (15 min)</option><option value="monthly">Monthly constraint check</option><option value="day90">90-day review</option><option value="month6">Six-month reassessment: did it stick?</option></select></div>
+        <select id="revKind"><option value="weekly">Weekly check-in (15 min)</option><option value="monthly">Monthly constraint check</option><option value="day90">90-day review</option><option value="month6">First quarterly re-score: did it stick?</option></select></div>
       <div><label for="revDate">Date</label><input type="date" id="revDate"></div>
     </div>
     <label for="revCompleted">What got done</label><textarea id="revCompleted" rows="2"></textarea>
@@ -1692,7 +1692,7 @@ document.getElementById('saveRecordBtn').addEventListener('click', async () => {
 
 // ---------- 90-DAY IMPROVEMENT PLAN ----------
 const ACTION_STATUS_LABELS = { not_started: 'Not started', in_progress: 'In progress', blocked: 'Blocked', done: 'Done' };
-const REVIEW_KIND_LABELS = { weekly: 'Weekly check-in', monthly: 'Monthly check', day90: '90-day review', month6: 'Six-month reassessment' };
+const REVIEW_KIND_LABELS = { weekly: 'Weekly check-in', monthly: 'Monthly check', day90: '90-day review', month6: 'First quarterly re-score' };
 const HELD_LABELS = { documented: 'written down', owner: 'owned', usedConsistently: 'used', trained: 'taught', measured: 'measured' };
 const escP = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtD = (iso) => { if (!iso) return ''; const d = new Date(iso.slice(0,10) + 'T12:00:00'); return isNaN(d) ? iso : d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }); };
@@ -1713,8 +1713,8 @@ function renderPlan(d) {
   const homeNext = document.getElementById('homeNext');
   if (homeNext) homeNext.innerHTML = planNextEl.innerHTML || '<strong>Next action:</strong> set up the 90-Day Plan on the Plan tab.';
   document.getElementById('planDates').textContent = st.startDate
-    ? `90-day review ${fmtD(st.review90On)}${st.review90Done ? ' (held)' : ''} · six-month reassessment ${fmtD(st.reassessOn)} · standard practice ${st.standardizeDone}/${st.standardizeTotal}`
-    : 'Set a start date to schedule the 90-day review and the six-month reassessment.';
+    ? `90-day review ${fmtD(st.review90On)}${st.review90Done ? ' (held)' : ''} · first quarterly re-score ${fmtD(st.reassessOn)} · standard practice ${st.standardizeDone}/${st.standardizeTotal}`
+    : 'Set a start date to schedule the 90-day review and the first quarterly re-score.';
   const acts = d.actions || [];
   document.getElementById('planActions').innerHTML = acts.length ? `<table class="mini-table"><thead><tr><th>Action</th><th>Owner</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody>` +
     acts.map(a => `<tr class="act-row act-status-${a.status}" data-id="${a.id}"><td>${escP(a.title)}${a.doneEvidence ? `<div class="muted">Done when: ${escP(a.doneEvidence)}</div>` : ''}${a.note ? `<div class="muted">Note${a.updatedBy === 'client' ? ' from client' : ''}: ${escP(a.note)}</div>` : ''}</td>` +
