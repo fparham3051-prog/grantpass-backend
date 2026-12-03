@@ -1,17 +1,17 @@
 {
  "org": {
-  "name": "Riverside Youth Collective (sample)"
+  "name": "Maple Street Literacy Project (sample)"
  },
  "readiness": {
   "orgId": 1,
-  "orgName": "Riverside Youth Collective (sample)",
+  "orgName": "Maple Street Literacy Project (sample)",
   "stage": "FUND",
-  "overall": 54.1,
-  "status": "Not Ready",
+  "overall": 63.0,
+  "status": "Needs Work",
   "decisionBand": {
-   "band": "0-59",
-   "interpretation": "Assumption heavy",
-   "decision": "Discover or repair"
+   "band": "60-69",
+   "interpretation": "Promising but uncertain",
+   "decision": "Test and develop"
   },
   "hardGate": {
    "gates": {
@@ -23,30 +23,30 @@
     {
      "dimension": "governance",
      "required": 75,
-     "actual": 40
+     "actual": 61
     },
     {
      "dimension": "financial",
      "required": 70,
-     "actual": 43
+     "actual": 54
     },
     {
      "dimension": "program",
      "required": 70,
-     "actual": 58
+     "actual": 67
     }
    ],
    "status": "Open",
-   "note": "Numeric floors only \u2014 a documented unresolved red risk can still block a move-forward decision even when every numeric gate is met; that check is part of the paid InstitutionalOS Diagnostic, not this self-service scorecard."
+   "note": "Numeric floors only — a documented unresolved red risk can still block a move-forward decision even when every numeric gate is met; that check is part of the paid InstitutionalOS Diagnostic, not this self-service scorecard."
   },
   "dimensions": [
    {
     "name": "Strategy and Positioning",
     "weight": 10,
-    "score": 70,
+    "score": 69,
     "level": "yellow",
     "note": "Manually entered / externally scored.",
-    "liftTarget": 77.5,
+    "liftTarget": 76.75,
     "evidence": {
      "note": "Board approved FY27 priorities with costed targets",
      "source": "https://example.org/sample/fy27-priorities"
@@ -55,24 +55,24 @@
    {
     "name": "Program and Impact Evidence",
     "weight": 20,
-    "score": 58,
+    "score": 67,
     "level": "yellow",
     "note": "Manually entered / externally scored.",
-    "liftTarget": 68.5,
+    "liftTarget": 75.25,
     "evidence": {
-     "note": "Fall cohort outcome report: 3 measures with baselines; 82% completion",
-     "source": "https://example.org/sample/fall-outcomes"
+     "note": "Spring reading cohort: 3 measures with baselines; 84% of students gained at least one reading level",
+     "source": "https://example.org/sample/spring-outcomes"
     }
    },
    {
     "name": "Revenue and Financial Health",
     "weight": 20,
-    "score": 43,
+    "score": 54,
     "level": "red",
-    "note": "From filed financial data: ~2.0 months of operating reserves, 91% revenue concentration in top source, deficit of $22,000.",
-    "liftTarget": 57.25,
+    "note": "From filed financial data: ~2.4 months of operating reserves, 62% of revenue from one funder, deficit of $18,000.",
+    "liftTarget": 65.5,
     "evidence": {
-     "note": "From filed financial data: ~2.0 months of operating reserves, 91% revenue concentration in top source, deficit of $22,000.",
+     "note": "From filed financial data: ~2.4 months of operating reserves, 62% of revenue from one funder, deficit of $18,000.",
      "source": "Filed financial data",
      "auto": true
     }
@@ -80,21 +80,21 @@
    {
     "name": "Leadership and Organizational Capacity",
     "weight": 10,
-    "score": 60,
+    "score": 63,
     "level": "yellow",
     "note": "Manually entered / externally scored.",
-    "liftTarget": 70.0,
+    "liftTarget": 72.25,
     "evidence": {
-     "note": "Deputy role posted; two funder relationships co-held"
+     "note": "Deputy director hired in October; two funder relationships now co-held"
     }
    },
    {
     "name": "Operations and Infrastructure",
     "weight": 15,
-    "score": 55,
+    "score": 64,
     "level": "yellow",
     "note": "Manually entered / externally scored.",
-    "liftTarget": 66.25,
+    "liftTarget": 73.0,
     "evidence": {
      "note": "Monthly close now within 15 days"
     }
@@ -102,21 +102,21 @@
    {
     "name": "Partnerships and Ecosystem",
     "weight": 10,
-    "score": 67,
+    "score": 68,
     "level": "yellow",
     "note": "Manually entered / externally scored.",
-    "liftTarget": 75.25,
+    "liftTarget": 76.0,
     "evidence": {
-     "note": "School partner MOU renewed through 2028"
+     "note": "Partner MOUs with three elementary schools renewed through 2028"
     }
    },
    {
     "name": "Governance and Risk",
     "weight": 15,
-    "score": 40,
-    "level": "red",
+    "score": 61,
+    "level": "yellow",
     "note": "Conflict-of-interest policy: yes; Whistleblower policy: no; Document retention & destruction policy: no (from filed Form 990 data)",
-    "liftTarget": 55.0,
+    "liftTarget": 70.75,
     "evidence": {
      "note": "Conflict-of-interest policy: yes; Whistleblower policy: no; Document retention & destruction policy: no (from filed Form 990 data)",
      "source": "Filed financial data (Form 990, Part VI)",
@@ -125,13 +125,13 @@
    }
   ],
   "dimensionScores": {
-   "financial": 43,
-   "strategy": 70,
-   "program": 58,
-   "leadership": 60,
-   "operations": 55,
-   "partnerships": 67,
-   "governance": 40
+   "strategy": 69,
+   "program": 67,
+   "financial": 54,
+   "leadership": 63,
+   "operations": 64,
+   "partnerships": 68,
+   "governance": 61
   },
   "financialSourced": true,
   "governanceSourced": true,
@@ -184,15 +184,15 @@
  "history": [
   {
    "date": "2026-08-18",
-   "overall": 47.5
+   "overall": 48.0
   },
   {
    "date": "2026-10-06",
-   "overall": 50.7
+   "overall": 55.7
   },
   {
    "date": "2026-11-16",
-   "overall": 54.1
+   "overall": 63.0
   }
  ],
  "updates": [],
@@ -205,75 +205,75 @@
   "selfScores": {},
   "improvement": {
    "plan": {
-    "target": "Show funders evidence of results, not just attendance",
-    "baseline": "Attendance counts only; no outcome measures",
-    "dimension": "program",
+    "target": "Three new foundation funders in active conversation",
+    "baseline": "One funder provides 62% of revenue",
+    "dimension": "financial",
     "startDate": "2026-08-24",
-    "leadingSigns": "Outcome data collected for each cohort; a results page funders can read",
+    "leadingSigns": "First meetings booked with new funders; the largest funder's share falling each quarter",
     "reviewDay": "Monday",
     "status": "active"
    },
    "actions": [
     {
      "id": 1,
-     "title": "Choose three outcome measures with the program team",
-     "owner": "Program Director",
+     "title": "Map every funder and the share of revenue each one gives",
+     "owner": "Development Lead",
      "dueDate": "2026-09-04",
-     "doneEvidence": "Measures agreed: completion, skills gain, 6-month placement",
+     "doneEvidence": "Funder map: one foundation gives 62%; nine others under 6% each",
      "status": "done",
      "note": "",
      "position": 0,
      "updatedBy": "consultant",
      "updatedAt": "2026-09-03T16:00:00",
-     "completedAt": "2026-09-03T16:00:00"
+     "completedAt": "2026-09-04T16:00:00"
     },
     {
      "id": 2,
-     "title": "Collect baseline data for the fall cohort",
-     "owner": "Data Coordinator",
+     "title": "Build a list of 20 foundations aligned with early literacy",
+     "owner": "Development Lead",
      "dueDate": "2026-09-25",
-     "doneEvidence": "Baselines for completion and skills gain",
+     "doneEvidence": "List of 20 with giving history and deadlines",
      "status": "done",
-     "note": "Placement baseline needs school data",
+     "note": "",
      "position": 1,
      "updatedBy": "consultant",
      "updatedAt": "2026-09-24T16:00:00",
-     "completedAt": "2026-09-24T16:00:00"
+     "completedAt": "2026-09-25T16:00:00"
     },
     {
      "id": 3,
-     "title": "Data-sharing agreement with the school partner",
-     "owner": "Executive Director",
+     "title": "Each board member names two introductions",
+     "owner": "Board Chair",
      "dueDate": "2026-10-16",
-     "doneEvidence": "",
-     "status": "blocked",
-     "note": "Waiting on district legal review",
+     "doneEvidence": "14 introductions named at the October board meeting",
+     "status": "done",
+     "note": "",
      "position": 2,
      "updatedBy": "consultant",
      "updatedAt": "2026-11-17T01:40:54.545388",
-     "completedAt": null
+     "completedAt": "2026-10-16T16:00:00"
     },
     {
      "id": 4,
-     "title": "Draft a one-page results summary for funders",
-     "owner": "Development Lead",
+     "title": "Draft a one-page case for support with reading outcomes",
+     "owner": "Executive Director",
      "dueDate": "2026-11-06",
-     "doneEvidence": "Fall outcomes summary shared with two funders",
+     "doneEvidence": "Case for support shared with the board",
      "status": "done",
      "note": "",
      "position": 3,
      "updatedBy": "consultant",
      "updatedAt": "2026-11-05T16:00:00",
-     "completedAt": "2026-11-05T16:00:00"
+     "completedAt": "2026-11-06T16:00:00"
     },
     {
      "id": 5,
-     "title": "Board review of the outcome framework",
-     "owner": "Board Chair",
+     "title": "Send the board the list of 20 aligned funders",
+     "owner": "Executive Director",
      "dueDate": "2026-11-20",
      "doneEvidence": "",
      "status": "in_progress",
-     "note": "On the November agenda",
+     "note": "On the November board agenda",
      "position": 4,
      "updatedBy": "consultant",
      "updatedAt": "2026-11-17T01:40:54.561375",
@@ -281,9 +281,9 @@
     },
     {
      "id": 6,
-     "title": "Publish results on the website and in the next grant report",
+     "title": "First meetings with three new funders",
      "owner": "Executive Director",
-     "dueDate": "2026-11-23",
+     "dueDate": "2026-12-11",
      "doneEvidence": "",
      "status": "not_started",
      "note": "",
@@ -298,9 +298,9 @@
      "id": 4,
      "kind": "weekly",
      "reviewDate": "2026-11-09",
-     "completed": "Summary shared with two funders",
-     "blocked": "District review still open",
-     "evidenceAdded": "Fall outcomes report",
+     "completed": "Case for support drafted",
+     "blocked": "",
+     "evidenceAdded": "Case for support",
      "decisionNeeded": "",
      "nextSteps": "",
      "signsMoving": "",
@@ -314,9 +314,9 @@
      "id": 3,
      "kind": "weekly",
      "reviewDate": "2026-10-19",
-     "completed": "Funder summary drafted",
-     "blocked": "Data-sharing agreement in legal review",
-     "evidenceAdded": "",
+     "completed": "Board named 14 introductions",
+     "blocked": "",
+     "evidenceAdded": "Board minutes",
      "decisionNeeded": "",
      "nextSteps": "",
      "signsMoving": "",
@@ -330,9 +330,9 @@
      "id": 2,
      "kind": "weekly",
      "reviewDate": "2026-09-29",
-     "completed": "Fall baselines collected",
-     "blocked": "Placement data needs the district",
-     "evidenceAdded": "Baseline sheet",
+     "completed": "List of 20 aligned foundations",
+     "blocked": "",
+     "evidenceAdded": "",
      "decisionNeeded": "",
      "nextSteps": "",
      "signsMoving": "",
@@ -346,9 +346,9 @@
      "id": 1,
      "kind": "weekly",
      "reviewDate": "2026-09-08",
-     "completed": "Outcome measures chosen",
+     "completed": "Funder map done",
      "blocked": "",
-     "evidenceAdded": "Measures memo",
+     "evidenceAdded": "Funder map",
      "decisionNeeded": "",
      "nextSteps": "",
      "signsMoving": "",
@@ -366,17 +366,17 @@
     "review90Done": false,
     "reassessOn": "2027-02-22",
     "actionsTotal": 6,
-    "actionsDone": 3,
-    "actionsBlocked": 1,
-    "actionsOverdue": 1,
+    "actionsDone": 4,
+    "actionsBlocked": 0,
+    "actionsOverdue": 0,
     "lastReviewOn": "2026-11-09",
     "weeklyReviewDue": true,
     "reassessDone": false,
     "standardizeDone": 0,
     "standardizeTotal": 5,
     "nextAction": {
-     "kind": "blocked",
-     "text": "Unblock: Data-sharing agreement with the school partner (Executive Director)"
+     "kind": "next",
+     "text": "Send the board the list of 20 aligned funders (Executive Director)"
     }
    }
   },
@@ -390,51 +390,51 @@
    "baselineDate": "2026-08-18",
    "baselineLabel": "At the Diagnostic",
    "currentDate": "2026-11-16",
-   "overallBefore": 47.5,
-   "overallAfter": 54.1,
-   "overallChange": 6.6,
+   "overallBefore": 48.0,
+   "overallAfter": 63.0,
+   "overallChange": 15.0,
    "dimensions": [
     {
-     "name": "Strategy and Positioning",
-     "before": 66,
-     "after": 70,
-     "change": 4
-    },
-    {
-     "name": "Program and Impact Evidence",
-     "before": 52,
-     "after": 58,
-     "change": 6
-    },
-    {
      "name": "Revenue and Financial Health",
-     "before": 35,
-     "after": 43,
-     "change": 8
+     "before": 31,
+     "after": 54,
+     "change": 23
     },
     {
-     "name": "Leadership and Organizational Capacity",
-     "before": 55,
-     "after": 60,
-     "change": 5
+     "name": "Strategy and Positioning",
+     "before": 52,
+     "after": 69,
+     "change": 17
     },
     {
      "name": "Operations and Infrastructure",
-     "before": 50,
-     "after": 55,
-     "change": 5
+     "before": 47,
+     "after": 64,
+     "change": 17
     },
     {
      "name": "Partnerships and Ecosystem",
-     "before": 64,
+     "before": 54,
+     "after": 68,
+     "change": 14
+    },
+    {
+     "name": "Program and Impact Evidence",
+     "before": 56,
      "after": 67,
-     "change": 3
+     "change": 11
+    },
+    {
+     "name": "Leadership and Organizational Capacity",
+     "before": 52,
+     "after": 63,
+     "change": 11
     },
     {
      "name": "Governance and Risk",
-     "before": 38,
-     "after": 40,
-     "change": 2
+     "before": 52,
+     "after": 61,
+     "change": 9
     }
    ]
   },
@@ -455,14 +455,14 @@
      "key": "structure",
      "name": "Structure",
      "score": 2,
-     "measures": "3 of 5 stage 2 seats filled; ED holds 5 seats",
+     "measures": "4 of 5 stage 2 seats filled; deputy director hired",
      "ready": false
     },
     {
      "key": "money",
      "name": "Money",
      "score": 3,
-     "measures": "2.1 months of reserves; personnel 64% of expenses; largest source 38%",
+     "measures": "2.4 months of reserves; personnel 64% of expenses; largest source 62%",
      "ready": true
     },
     {
@@ -556,11 +556,11 @@
     "source": "https://example.org/sample/fy27-priorities"
    },
    "program": {
-    "note": "Fall cohort outcome report: 3 measures with baselines; 82% completion",
-    "source": "https://example.org/sample/fall-outcomes"
+    "note": "Spring reading cohort: 3 measures with baselines; 84% of students gained at least one reading level",
+    "source": "https://example.org/sample/spring-outcomes"
    },
    "leadership": {
-    "note": "Deputy role posted; two funder relationships co-held",
+    "note": "Deputy director hired in October; two funder relationships now co-held",
     "source": ""
    },
    "operations": {
@@ -568,45 +568,49 @@
     "source": ""
    },
    "partnerships": {
-    "note": "School partner MOU renewed through 2028",
+    "note": "Partner MOUs with three elementary schools renewed through 2028",
     "source": ""
    },
    "governance": {
     "note": "Whistleblower and document-retention policies adopted; board self-assessment done",
     "source": ""
+   },
+   "financial": {
+    "note": "Filed Form 990s and the funder map: one funder gives 62% of revenue",
+    "source": "Filed financial data"
    }
   },
   "updatedAt": "2026-11-16",
   "log": [
    {
     "date": "2026-11-09",
-    "text": "Fall outcomes report",
+    "text": "Case for support",
     "from": "Weekly check-in"
    },
    {
     "date": "2026-11-05",
-    "text": "Fall outcomes summary shared with two funders",
-    "from": "Plan action: Draft a one-page results summary for funders"
+    "text": "Case for support shared with the board",
+    "from": "Plan action: Draft a one-page case for support with reading outcomes"
    },
    {
-    "date": "2026-09-29",
-    "text": "Baseline sheet",
-    "from": "Weekly check-in"
+    "date": "2026-10-16",
+    "text": "14 introductions named at the October board meeting",
+    "from": "Plan action: Each board member names two introductions"
    },
    {
-    "date": "2026-09-24",
-    "text": "Baselines for completion and skills gain",
-    "from": "Plan action: Collect baseline data for the fall cohort"
+    "date": "2026-09-25",
+    "text": "List of 20 with giving history and deadlines",
+    "from": "Plan action: Build a list of 20 foundations aligned with early literacy"
    },
    {
     "date": "2026-09-08",
-    "text": "Measures memo",
+    "text": "Funder map",
     "from": "Weekly check-in"
    },
    {
-    "date": "2026-09-03",
-    "text": "Measures agreed: completion, skills gain, 6-month placement",
-    "from": "Plan action: Choose three outcome measures with the program team"
+    "date": "2026-09-04",
+    "text": "Funder map: one foundation gives 62%; nine others under 6% each",
+    "from": "Plan action: Map every funder and the share of revenue each one gives"
    }
   ]
  }

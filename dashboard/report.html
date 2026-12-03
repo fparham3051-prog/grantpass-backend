@@ -490,7 +490,7 @@ function growthHtml(g) {
   const pill = (p) => `<li><strong>${esc(p.name)}</strong>: ${p.score} of 4${p.measures ? ' <span class="muted">(' + esc(p.measures) + ')</span>' : ''}</li>`;
   const moved = g.baseline && g.history && g.history.length > 1 ? ` That's ${g.score - g.baseline.score >= 0 ? 'up' : 'down'} ${Math.abs(g.score - g.baseline.score)} from your starting score of ${g.baseline.score}.` : '';
   return `<section class="card">
-    <h2>Your Growth Pathway</h2>
+    <h2>Your path and stage</h2>
     <p class="lead">You're at <strong>stage ${g.stage}, ${esc(g.stageName)}</strong> (${esc(g.stageRange)}). Your Stage Readiness Score is <strong>${g.score} of ${g.outOf}</strong>: ${esc(g.band).toLowerCase()}.${moved}</p>
     <ul class="steps">${g.pillars.map(pill).join('')}</ul>
     <h3 style="margin:14px 0 6px">What to build next</h3>
@@ -640,7 +640,7 @@ function planHtml(p) {
   const imp = (p && p.improvement) || {};
   PLAN_CACHE = imp;
   const plan = imp.plan || {}, acts = imp.actions || [], revs = imp.reviews || [];
-  if (!plan.target && !acts.length) return '<section class="card" id="plan"><h2>Your 90-Day Improvement Plan</h2><p class="muted" style="margin:0">Your plan appears here after the readout: one target, a few actions with owners and dates, and a 15-minute weekly check-in.</p></section>';
+  if (!plan.target && !acts.length) return '<section class="card" id="plan"><h2>Your 90-Day Plan</h2><p class="muted" style="margin:0">Your plan appears here after the readout: one target, a few actions with owners and dates, and a 15-minute weekly check-in.</p></section>';
   const actRows = acts.map((a) => `<div class="plan-act ${a.status === 'done' ? 'done' : ''}" data-id="${a.id}">
       <div><div class="t"><strong>${esc(a.title)}</strong></div>
         <div class="muted">${[a.owner, a.dueDate ? 'due ' + fmtDate(a.dueDate) : ''].filter(Boolean).map(esc).join(' &middot; ')}</div>
@@ -651,7 +651,7 @@ function planHtml(p) {
   const recent = revs.slice(0, 4).map((r) => `<div class="item"><div><strong>${esc(REV_LABELS[r.kind] || r.kind)} &middot; ${esc(fmtDate(r.reviewDate))}</strong>
       ${[['Done', r.completed], ['Blocked', r.blocked], ['Decision needed', r.decisionNeeded], ['Next', r.nextSteps]].filter((x) => x[1]).map((x) => `<div><span class="muted">${x[0]}:</span> ${esc(x[1])}</div>`).join('')}</div></div>`).join('');
   return `<section class="card" id="plan">
-    <h2>Your 90-Day Improvement Plan</h2>
+    <h2>Your 90-Day Plan</h2>
     ${plan.target ? `<p class="lead"><strong>Target:</strong> ${esc(plan.target)}${plan.baseline ? `<br><strong>Today:</strong> ${esc(plan.baseline)}` : ''}${plan.leadingSigns ? `<br><strong>Early signs it's working:</strong> ${esc(plan.leadingSigns)}` : ''}</p>` : ''}
     ${actRows || '<p class="muted">Actions will appear here once we agree on them.</p>'}
     ${acts.length ? `<div class="export no-print"><button class="btn btn-ghost" type="button" id="exportIcs">Add due dates to my calendar</button><button class="btn btn-ghost" type="button" id="exportCsv">Download as a spreadsheet</button></div>` : ''}

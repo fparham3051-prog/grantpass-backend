@@ -256,7 +256,7 @@ def case_study(conn, org):
         lines.append(f"- {st.get('actionsDone', 0)} of {st['actionsTotal']} plan actions finished.")
     lines.append("- [The one number they'd repeat: months of reserves, dollars raised against goal, a hire made and funded.]")
     lines += ["", "## In their words", "", "> [Quote from the 90-day results interview.]", ">", "> [Name, title]", "",
-              "## What's next", "", f"[{name}'s next gate on the Growth Pathway" + (f": {g['nextHires'][0]['name']}" if g.get('nextHires') else "") + ".]", "",
+              "## What's next", "", f"[{name}'s next step on its path" + (f": {g['nextHires'][0]['name']}" if g.get('nextHires') else "") + ".]", "",
               "*Prepared by Frankly Inspired and Associates. Planning guidance, not legal or accounting advice.*"]
     return {"markdown": "\n".join(lines), "hasComparison": bool(cmp), "hasGrowthMovement": bool(g.get("baseline") and len(g.get("history") or []) > 1)}
 
