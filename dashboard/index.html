@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>InstitutionalOS Console</title>
+<title>InstitutionalOS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -172,7 +172,7 @@
 </nav>
 <div class="wrap">
   <header>
-    <div><div class="logo">InstitutionalOS <span>Console</span></div><a href="https://franklyinspired.associates" data-org-link="website" style="color:#CBA869;font-size:12.5px;text-decoration:none">&larr; Frankly Inspired and Associates</a></div>
+    <div><div class="logo">InstitutionalOS <span>Team</span></div><a href="https://franklyinspired.associates" data-org-link="website" style="color:#CBA869;font-size:12.5px;text-decoration:none">&larr; Frankly Inspired and Associates</a></div>
     <div class="api-row">
       <button class="btn btn-ghost btn-sm hidden" id="logoutBtn">Log out</button>
       <details class="conn">
@@ -271,12 +271,12 @@
           <span class="status-msg" id="orgStageStatus" style="margin:0;"></span>
         </div>
 
-        <h3>Growth Pathway</h3>
+        <h3>Path and stage</h3>
         <p class="hint">Which size stage this organization is in (1 Founder-led to 5 Very large), its Stage Readiness Score across five pillars (structure, money, fundraising, board, compliance), and what to do next. Leave anything you don't know blank: it scores 0 and is listed as missing. Budget, reserves, board size and three policies fill in from an ingested 990.</p>
         <div id="growthResult"><p class="muted">Loading...</p></div>
         <div style="display:flex;gap:8px;align-items:center;margin:6px 0;"><button class="btn btn-ghost btn-sm" id="caseStudyBtn">Draft case study</button><span class="status-msg" id="caseStudyStatus" style="margin:0;"></span></div>
         <textarea id="caseStudyText" class="hidden" rows="14" style="width:100%;font-family:inherit;font-size:12.5px;" aria-label="Case study draft"></textarea>
-        <details id="growthForm" style="margin:8px 0 14px;"><summary style="cursor:pointer;font-weight:600;color:var(--navy);">Update Growth Pathway inputs</summary>
+        <details id="growthForm" style="margin:8px 0 14px;"><summary style="cursor:pointer;font-weight:600;color:var(--navy);">Update path and stage inputs</summary>
           <div class="row" style="grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;">
             <div><label for="g_budget">Annual budget (expenses, $)</label><input id="g_budget" type="number" min="0"></div>
             <div><label for="g_staff_fte">Staff (FTE)</label><input id="g_staff_fte" type="number" min="0" step="0.5"></div>
@@ -407,8 +407,8 @@
   <div class="status-msg" id="recordStatus"></div>
 </div>
 
-<h3>90-Day Improvement Plan</h3>
-<p class="hint">The second half of the loop: execute, review, standardize. One target for the binding constraint, a short list of actions with owners and the evidence that shows each is done, a 15-minute weekly check-in, a monthly check, and a 90-day review. The full evidence-based reassessment comes at six months. The client sees all of it in their portal, can mark actions and log the weekly check-in there, and FIOS shows progress on the deal.</p>
+<h3>90-Day Plan</h3>
+<p class="hint">The second half of the loop: execute, review, standardize. One target for the gap that will break first, a short list of actions with owners and the evidence that shows each is done, a 15-minute weekly check-in, a monthly check, and a 90-day review. The full evidence-based reassessment comes at six months. The client sees all of it in their portal, can mark actions and log the weekly check-in there, and FIOS shows progress on the deal.</p>
 <div id="planBlock">
   <div id="planNext" class="plan-next"></div>
   <label for="planTarget">90-day target (the condition you want, in plain words)</label>
@@ -884,7 +884,7 @@ function renderEvidenceItem(name, score, level, evidence) {
 
 function renderEvidenceVault(readinessDims, donor) {
   let html = '<div class="evidence-vault">';
-  html += '<div class="evidence-vault-group-label">Health Index Dimensions</div>';
+  html += '<div class="evidence-vault-group-label">The seven areas</div>';
   html += (readinessDims || []).map(d => renderEvidenceItem(d.name, d.score, d.level, d.evidence)).join('');
   if (donor && donor.hasData) {
     html += '<div class="evidence-vault-group-label">Donor Sustainability &amp; Stewardship</div>';
@@ -1711,7 +1711,7 @@ function renderPlan(d) {
       (st.actionsBlocked ? ` · <span style="color:var(--red);font-weight:700;">${st.actionsBlocked} blocked</span>` : '') +
       (st.actionsOverdue ? ` · ${st.actionsOverdue} past due` : '') + (st.lastReviewOn ? ` · last check-in ${fmtD(st.lastReviewOn)}` : '') + '</div>' : '');
   const homeNext = document.getElementById('homeNext');
-  if (homeNext) homeNext.innerHTML = planNextEl.innerHTML || '<strong>Next action:</strong> set up the 90-Day Improvement Plan on the Plan tab.';
+  if (homeNext) homeNext.innerHTML = planNextEl.innerHTML || '<strong>Next action:</strong> set up the 90-Day Plan on the Plan tab.';
   document.getElementById('planDates').textContent = st.startDate
     ? `90-day review ${fmtD(st.review90On)}${st.review90Done ? ' (held)' : ''} · six-month reassessment ${fmtD(st.reassessOn)} · standard practice ${st.standardizeDone}/${st.standardizeTotal}`
     : 'Set a start date to schedule the 90-day review and the six-month reassessment.';
@@ -2047,9 +2047,9 @@ document.getElementById('createFunderBtn').addEventListener('click', async () =>
   const TABS = [['home', 'Home'], ['health', 'Scores'], ['priority', 'The gap'], ['plan', '90-Day Plan'], ['evidence', 'Evidence']];
   const BY_HEADING = {
     'Client Portal': 'home', 'Share With a Funder': 'home',
-    'Growth Pathway': 'health', 'Legacy Readiness': 'health', 'Milestones': 'plan', 'Full Report': 'health', 'Score History': 'health', 'Financial Data': 'health', 'Dimension Scores': 'health',
+    'Path and stage': 'health', 'Legacy Readiness': 'health', 'Milestones': 'plan', 'Full Report': 'health', 'Score History': 'health', 'Financial Data': 'health', 'Dimension Scores': 'health',
     'Diagnostic Record': 'priority',
-    '90-Day Improvement Plan': 'plan', 'Outcome Reports': 'plan',
+    '90-Day Plan': 'plan', 'Outcome Reports': 'plan',
     'Evidence Vault': 'evidence', 'Compliance Calendar': 'evidence',
   };
   const panes = {};
@@ -2121,7 +2121,7 @@ const gEsc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', 
 const gMoney = (n) => n == null ? 'check benchmarks' : '$' + Math.round(n).toLocaleString();
 
 function renderGrowth(g) {
-  if (!g || !g.stage) return '<p class="muted">' + gEsc((g && g.note) || 'No Growth Pathway data yet. Enter the annual budget below, or ingest a 990, to place this organization in a stage.') + '</p>';
+  if (!g || !g.stage) return '<p class="muted">' + gEsc((g && g.note) || 'No path and stage data yet. Enter the annual budget below, or ingest a 990, to place this organization in a stage.') + '</p>';
   const bandColor = g.score >= 16 ? '#1f7a4d' : g.score >= 10 ? '#9a6b00' : '#b3261e';
   let h = '<div class="evidence-item" style="padding:14px;">';
   h += `<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;"><div><div class="ev-name" style="font-size:15px;">Stage ${g.stage}: ${gEsc(g.stageName)}</div><div class="muted" style="font-size:12px;">${gEsc(g.stageRange)}${g.nextStage ? ' &middot; next: ' + gEsc(g.nextStage.name) + ' at ' + gMoney(g.nextStage.at) : ''}</div></div>`;
